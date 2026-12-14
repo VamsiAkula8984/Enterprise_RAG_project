@@ -1,0 +1,340 @@
+Decision Trees: Solves both classification and regression
+DT classifier 
+•	CART – Binary splits. Sklearn implements this.
+•	ID3 – more than 2 splits
+Purity of split:
+•	Impure split  Have both Yes and No. 
+•	Pure split  Have either only Yes or only No. the node is called LEAF node. Entropy = 0 = gini impurity
+Mathematically, we use either entropy or Gini Impurity to decide whether a split is pure or impure.
+Use Entropy for smaller datasets and Gini for Larger datasets.
+Which feature to start splitting?? Use Feature with highest Information Gain.
+Entropy: Uses class probabilities.
+ 
+Gini Impurity:
+ 
+Note:
+ 
+Information gain: uses Parent and child entropies.
+ 
+
+Important questions:
+What is a Decision Tree?
+Supervised learning algorithm. Uses trees. Information gain, entropy, gini index. Recursive splitting until leaf nodes are found.
+How does a Decision Tree work?
+Root Node, Decision Node / Internal Node, Leaf Node, Branch, Splitting and Node Purity.
+Classification Tree vs Regression Tree.
+Regression uses variance reduction technique.
+Advantages and Disadvantages of Decision Trees.
+Advantages:
+•	Simple and highly interpretable. Hence used in applications like fraud detection, loan approval etc where explainability matters rather than performance.
+•	Captures non linear data as well.
+•	Requires less data pre-processing.
+•	Supports both classification and regression.
+Disadvantages:
+•	Overfitting  Uses pruning
+•	Greedy splitting.
+•	High variance  use Ensemble models.
+Why do we select the feature with maximum Information Gain
+Our goal is to have as much lower entropy as possible for our internal nodes upon splitting. When we select feature with highest information gain, it maximizes the chances of producing pure splits.
+Important Decision Tree Algorithms
+Algorithm	Important concepts
+ID3	Information Gain, Entropy
+C4.5	Gain Ratio, continuous attributes
+CART	Gini Impurity, Binary Splitting
+ 
+Variance reduction in DT regressor:
+To calculate information gain here, instead of calculating entropy for parent and child nodes, we use mean squared error.
+We select feature with highest information gain.
+If leaf nodes have multiple values in them, we take their average as our predicted value.
+Why are Decision Trees prone to overfitting?
+Decision trees can grow very deep and create too many branches, learning even the noise and random patterns in the training dataset instead of capturing only the underlying patterns.
+How does tree depth affect model performance?
+Tree depth limits decision tree to branch out further thereby stopping them from learning random patterns and noises in the dataset.
+Important Hyperparameters
+Hyperparameter	Purpose
+max_depth	Maximum depth of the tree
+min_samples_split	Minimum samples required to split a node
+min_samples_leaf	Minimum samples required at a leaf
+max_leaf_nodes	Maximum number of leaf nodes
+criterion	Splitting criterion
+max_features	Maximum features considered for splitting
+5. Pruning Techniques – In notes
+•	What is Pruning?
+•	Why is pruning required?
+•	Pre-Pruning (Early Stopping).
+•	Post-Pruning.
+--------------------------------------------------------------------------------------------------------------------------------
+1.	What is Linear Regression?
+Linear Regression is a supervised machine learning algorithm used to solve Regression problems. In this algorithm we try to fit a best fit line between dependent variables and independent variables. We arrive at best fit line by minimizing cost function. The cost function for Linear Regression is mean squared error.
+2.	Simple Linear Regression vs Multiple Linear Regression
+Simple  One dependent variable.
+Multiple  More than 1 dependent variable.
+3.	Dependent and Independent Variables
+Dependent variables  Used as features in our ML modeling. Represented as x1, x2….One model can have multiple dependent variables. We can also engineer new dependent variables from already existing ones using Feature engineering.
+Independent variables  These are our target variables in ML modeling.
+For a model to work perfectly, make sure to keep your data balanced.
+4.	Regression Line / Best Fit Line
+Best fit line is the mathematical intuition behind linear regression. 
+Y = c + m1x1 + m2x2 +…
+Where c is y-intercept also called as bias in ML modeling
+M1, m2…. Are weights.
+We arrive at best fit line by manipulating weights and bias in linear regression. This is called model training.
+5.	Positive, Negative, and No Correlation
+Covariance is measure of how much two random variables change together.
+Positive Covariance  When one variable increase/decrease, the other increase/decrease
+The vice versa happens in Negative covariance.
+Zero covariance mean the variables are independent of each other.
+Range  -infinity to +infinity.
+ 
+Then came more sophisticated measure called Correlation. You calculate pearson correlation by dividing covariance with SD(x1) and SD(x2). Range = [-1, 1]
+We can drop one of the variables in our ML modeling when those are either heavily correlated…be it positive or negative.
+6.	Cost Function – measure of how good the model is performing.
+Cost function for linear regression is mean squared error and it should be minimized for the model to perform well. If you ask me why MSE, its because it has only one global minima and model converges fast. The only drawback is its not robust to outliers.
+7.	Mean Squared Error (MSE)
+ Here yi is y-true and y^ is y-pred
+8.	Mean Absolute Error (MAE)
+ 
+9.	Root Mean Squared Error (RMSE) = Square root(MSE)
+10.	 Gradient Descent: Also learn about its type like: GD, SGD, Mini batch, GD with momentum, Ada grad, Adam optimizer.
+This is the algorithm we use in Linear regression to minimize cost function. We update weights and biases by moving these parameters in the negative gradient direction scaled by a learning rate (α or η). This repeats until we converge at solution.
+ 
+ 
+11.	Learning Rate : Determines how fast the model converge at the global minima. Larger learning rate makes our steps jump here and there…hence never converge. Whereas smaller learning rate slows down convergence.
+12.	 Assumptions of Linear Regression:
+•	X and y should have linear relationship  identified using scatter plots
+•	Residuals should be independent of each other, normally distributed and should have constant variance(Homoscedasticity). 
+•	Sns.distplot(residuals, kind = “kde”)  to see normal distribution of residuals
+13.	R² Score (Coefficient of Determination):
+Used to measure performance of Linear Regression model.
+ 
+Close to 1 mean model is performing good. This cannot be negative for Linear Regression.
+The only drawback is as you add more features, let them either be correlated or non-correlated, the R² Score value increases.
+14.	Adjusted R² : Penalises R² Score when a non-correlated feature is added to the model.
+ 
+15.	Overfitting and Underfitting
+Overfitting  Model works well with training data (Low bias) but fails to predict test data correctly (High Variance).
+Underfitting: Model does not work well with both training and test data.(high bias, low variance).
+16.	 Bias-Variance Tradeoff
+When you trained your model and want your model to generalize well on unseen data, you need to bring a balance between bias and variance. Usually, as bias increases, variance decreases and viceversa.
+•	Bias²: Error from overly simple assumptions about the data. High bias causes the model to miss underlying patterns.
+•	Variance: Error from high sensitivity to small fluctuations or noise in the training set. High variance makes predictions unstable across different training samples.
+•	Irreducible error: Random noise inherent in the data itself that no model can eliminate. 
+Ways to manage tradeoff: Regularization, cross validation, ensemble models, proper feature engineering and scaling.
+17.	Feature Scaling
+Reasons we do scaling: 1. Ease of interpretation 2. Faster convergence
+ 
+18.	 Handling Missing Values (Value Imputation - Statistical, Logical, Machine Learning Imputation)
+19.	Handling Outliers - (K-Sigma, IQR)
+How to calculate percentiles:
+Value = (percentile/100)*(n + 1)
+Value is the observation position in the given data.
+When you say 25 perecentile, it means this is the value below which 25% values exist.
+IQR:
+Lower bound = Q1- 1.5(Q3- Q1)
+Upper bound = Q3 + 1.5(Q3 – Q1)
+K-sigma:
+ 
+20.	Detecting Multicollinearity using VIF
+Not all correlation can be identified from correlation matrix. We use Variance Inflation factor to identify multicollinearity.
+ 
+R2 is calculated to taking an independent variable as target and doing regression on it with other independent variables. Then calculate R2 score.
+VIF  5 to 10 investigate, >10 indicates clear multicollinearity.
+Check for its significance using p-value. P<0.5 mean significant. Remove other insignificant feature.
+How to check if the model trained is working well visually?
+•	Sns.distplot(residuals, kind = “kde”)  should see normal distribution.
+•	Scatter plot between Ytrue and ypred  linear fashion
+•	Scatter plot between ytrue and residuals  no pattern.
+--------------------------------------------------------------------------------------------------------------------------------
+1.	Why is Logistic Regression used for Classification?
+Because if we use linear regression for binary classification problems, there is a chance of output values going >1 and <0. So, we need something that can limit the values going outside the lower bound and upper bound. In such cases, we use Logistic Regression. LR uses sigmoid function to limit the values between 0 and1.
+2.	Linear Regression vs Logistic Regression
+Linear Regression	Logistic Regression
+•	Used for regression problems.
+•	Assumes features to have linear relationship, residuals to be normally distributed.
+•	Cost function: MSE
+•	Performance metrics: r2score, adjusted R2.	•	Used for binary classification problems.
+•	Cost function: Log loss/Binary cross entropy
+•	Performance metrics: Accuracy. Precision, recall, f1-score etc.
+3.	Binary Classification
+Target is categorical and has only two classes. Whereas, Multiclass Classification has categorical target variable with more than two classes.
+4.	Sigmoid Function = 1/(1 + e^-z)
+5.	Logistic Regression Equation
+Basically, it’s the same as that of linear regression, but we pass the equation through sigmoid function. 
+Cost Function / Log Loss = - ytrue * log(ypred) – (1-ytrue) * log(1- ypred)
+We arrive at this using maximum likelihood estimator.
+Binary Cross-Entropy = -1/2m * summation(log_loss)
+6.	Model Evaluation Metrics
+•	Confusion Matrix: plot b/w ytrue and ypred.
+•	Performance metrics: Accuracy, Precision, Recall / Sensitivity, Specificity, F1-Score
+ 
+7.	F1-score = (2*precison*recall) / (precison + recall)
+8.	ROC Curve : TPR vs FPR, AUC Score
+These curves helps in analyzing performance of models across different thresholds.
+9.	Handling Imbalanced Datasets:
+Oversampling, Under sampling, SMOTE, changing threshold, class weights param.
+10.	Class Weight Parameter – Hyper parameter in logisticRegression().
+One vs Rest classifier:
+ 
+Scenario Based:
+Why is feature scaling important for Logistic Regression?
+When you do logistic regression without scaling, model thinks that the feature with large values have more influence on the target variable and induces unnecessary bias in the model making false predictions. Hence, its important to scale the features before using logistic regression.
+We can use standard scaler or min-max scaler for scaling.
+Can Logistic Regression handle multiclass classification?
+Yes. We can use One vs Rest classifier. But as number of classes grow in the target variable, the number of classifiers too increase inside OVR classifier making model training harder.
+Why do we use the sigmoid function in Logistic Regression?
+To limit the target values between 0 and 1 .
+What happens when you change the classification threshold from 0.5 to 0.3?
+It makes the model rigid and strict. This changes all the performance metrics. Statistically, we use ROC-AUC curve to determine the threshold. In real time, we can take recommendations from SMEs. 
+In a fraud detection problem, would you prioritize Precision or Recall? Why?
+Recall. Because my priority is FNs.
+Your Logistic Regression model gives 90% accuracy on an imbalanced dataset. Is it a good model?
+Not at all. Usually imbalanced datasets tend to have higher accuracy with the model learning more about the majority class. We need to handle class imbalances before training the model.
+Why would you choose Ridge over Lasso Regression?
+Ridge  To prevent over fitting.
+Lasso  for featue selection.
+Your model performs well on training data but poorly on testing data. What could be the reason?
+Overfitting. Reasons for overfitting could be so many…improper, unbalanced data, improper feature engineering to name a few.
+Your dataset contains highly correlated independent variables. How would you handle them?
+First, I will make use of correlation matrix to identify heavily correlated variables and remove them. Then I will use VIF to check for multicollinearity. If VIF  5 to 10, I would investigate. VIF > 10, multicollinearity confirmed. I would check it’s significance using p values before removing those variables.
+--------------------------------------------------------------------------------------------------------------------------------
+
+What is Naive Bayes Algorithm?
+Naïve Bayes algorithm is a supervised ML algorithm that uses Bayes theorem to predict the target variables. Bayes theorem helps us to find conditional probability.
+Why is it called "Naive"?
+This algorithm assumes that all the dependent variables are independent of each other. Hence people call it naïve as it rarely happens in real time.
+Bayes' Theorem and its components.
+ 
+How Naive Bayes works step by step.
+Types of Naive Bayes:
+- Gaussian Naive Bayes
+ If your features follow Gaussian/Normal distribution, use this.
+- Multinomial Naive Bayes
+Input is text  Use Multinomial Naïve Bayes.
+- Bernoulli Naive Bayes
+Whenever your features follow Bernoulli Distribution – meaning features have only two outcomes, then we need to use this algorithm.
+ Zero Probability Problem:
+Occurs when the feature or word is not found in one class during training. This could make the conditional probability zero making the whole posterior probability zero.
+So, there are two techniques to solve this-
+- Laplace Smoothing.
+ 
+- Additive Smoothing.
+ 
+
+Bag of words model: Can be implemented using CountVectorizer()
+•	Get the word frequency and take words with good frequency into your vocabulary
+•	Now populate your vectors. The size of vector will be your vocabulary size. Vectors can be populated either with 1 and 0s or word frequencies.
+•	Pros: fixed size vectors. Intuitive.
+•	Cons: Out of vocabulary problem, importance of word is not captured, vectors are mostly sparse.
+TF-IDF Vectorizer
+Term frequency = count of word in sentence/ total words in sentence.
+IDF = Log-base e(total sentences/sentences containing that word)
+If a word present in all sentences, give it less importance.
+Pros: importance of word is captured, fixed size vectors.
+Cons: sparsity still exists, out of vocabulary problem.
+Important Interview Questions
+1. Why does Naive Bayes assume feature independence?
+Because Bayes theorem itself works if events are independent.
+2. What happens if two features are highly correlated?
+
+3. Why is Naive Bayes effective for text classification?
+Events are mostly independent in text data.
+4. What is the zero-frequency problem?
+5. How does Laplace smoothing solve the zero-frequency problem?
+6. What is the difference between Gaussian and Multinomial Naive Bayes?
+7. Can Naive Bayes work with continuous numerical data?
+8. Is feature scaling required in Naive Bayes?
+Not needed. Because we use probabilities rather than actual values.
+9. What are the advantages and limitations of Naive Bayes?
+--------------------------------------------------------------------------------------------------------------------------------
+1. Fundamentals of Random Forest
+•	What is Random Forest?
+Random forest is an ensemble learning technique based on bagging whose base learners are decision trees. It can be used for both classification and regression problems. The sample is data is bootstrap sampled(row sampling with replacement) and feature sampled.
+•	Why is Random Forest called an Ensemble Learning algorithm?
+Random forest uses bagging technique in this ML modeling. Bagging is on ethe Ensemble learning algorithms.
+•	What is Ensemble Learning?
+ML algorithms that consists of predictions from multiple other models trained on a sample of entire data. We arrive at our decisions on majority vote for classification and average of values for regression problems.
+•	Types of Ensemble Learning: 
+o	Bagging(bootstrap Aggregation): Data is split into multiple bootstrap samples and each sample is then used to train base learners simultaneously. Base learners can be different models. Then the prediction is made…
+Classification  majority vote.
+Regression  average of outputs.
+o	Boosting: sample of data is first loaded into a weak learner. Then falsely predicted datapoints from weak learner and new sample data is fed into second weak learner and this process continuous recursively.
+Predictions are made just like bagging.
+•	Why do we use multiple decision trees instead of a single decision tree?
+Improve prediction accuracy, reduce overfitting, reduce variance.
+2. Bagging and Bootstrap Sampling
+•	What is Bootstrap Sampling?
+Bootstrap Sampling is a statistical resampling technique where we randomly select observations from the original dataset with replacement to create multiple datasets of the same size.
+Because sampling is performed with replacement, some observations can appear multiple times, while some observations may not appear at all.
+Example: Original dataset is [A, B, C, D, E, F, G, H, I, J]. Suppose, we used two decision trees in our random forest
+Bootstrap samples: maintain original dataset size, allow repetition, select at random.
+Tree1 -- [A, A, A, B, C, C, D, D, I, J] 
+Tree2 -- [A, B, B, C, D, E, E, E, F, I]
+•	What is Out-of-Bag (OOB) sampling?
+Suppose we performed bootstrap sampling on our dataset and generated samples. Now the records that are not part of bootstrap sample but present in original dataset forms the elements of OOB dataset. 
+This OOB dataset can be used to validate the performance of the random forest.
+Let’s take the same example.
+Tree1 -- [A, A, A, B, C, C, D, D, I, J]   OOB = [E, F, G, H]
+Tree2 -- [A, B, B, C, D, E, E, E, F, I]  OOB = [G, H, J]
+On average:
+Approximately 63.2% ( 1- e^-1) of unique records are included in a bootstrap sample. Approximately 36.8% of records are left out.
+•	What is Out-of-Bag (OOB) Score?
+OOB Score = number of correct OOB predictions / Total observations with OOB predictions.
+OOB score is calculated at model level.
+Steps:
+1.	Take one training observation.
+2.	Find all trees for which that observation was OOB.
+3.	Collect predictions from those trees.
+4.	Aggregate them using majority voting.
+5.	Compare the final prediction with the actual value.
+6.	Repeat for every observation and calculate overall accuracy.
+•	Advantages of OOB evaluation.
+No separate validation dataset required. Computationally efficient. Detects Overfitting. Gives estimate of model generalization performance.
+3. Feature Randomness : Introduces randomness in columns
+•	Why does Random Forest select random features?
+The primary reason is to reduce correlation between Decision Trees and increase the diversity of the ensemble.
+Example: You have dataset with 10 features – 
+Age
+Income
+Credit Score
+Loan Amount
+Employment
+Education
+Debt
+Savings
+Location
+Marital Status	
+If every Decision Tree considers all 10 features at every split, most trees may repeatedly choose Age or Income.
+As a result, the trees may develop very similar structures and make similar predictions.
+To prevent this, Random Forest randomly selects a subset of features at each split.
+For example:
+•	Tree 1, Node 1: Age, Education, Savings
+•	Tree 2, Node 1: Income, Debt, Location
+•	Tree 3, Node 1: Credit Score, Employment, Marital Status
+
+
+
+4. Feature Importance
+•	What is Feature Importance?
+•	How does Random Forest calculate feature importance?
+•	Why can highly correlated features create misleading importance scores?
+5. Scenario-Based Interview Questions
+1.	Your Random Forest model is overfitting. How would you control it?
+Max_depth, min_samples_split, min_samples_leaf, max_features, n_estimators
+2.	Your dataset contains 100 features. How would you select the important features?
+Use RFECV in general. Gives lower rank to important features.
+But Random forests use mean decrease in impurity to identify important features.
+3.	Your dataset is highly imbalanced. How would you handle it?
+Oversampling, undersampling, SMOTE, class weights
+4.	Increasing n_estimators is increasing training time. How would you optimize performance? Play around with other hyper parametrs
+5.	Your Random Forest model is giving high accuracy but poor recall. What would you do?
+Clear problem of class imbalance.
+6.	Why might Random Forest perform better than a Decision Tree?
+Decision trees are prone to overfitting and lacks diversity. Random forests handles this by using bagging along with feature sampling and bootstrap sampling.
+7.	What happens if you increase max_depth?
+Increasing max-depth increases the complexity of decision trees thereby increasing training time. This decreases bias and increases variance. Decision trees become strict and sometimes may not generalize well on unseen data.
+8.	What happens if you decrease max_features?
+Training time decreases, increases randomness, lower correlation b/w trees, lowers variance, increases bias.
+9.	How would you evaluate a Random Forest model without a separate validation dataset?
+Use OOB score.
+
+

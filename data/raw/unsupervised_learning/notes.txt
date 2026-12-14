@@ -1,0 +1,148 @@
+K-Means Clustering
+1. K-Means Clustering Fundamentals: K here mean number of centroids/number of clusters.
+•	What is K-Means clustering?
+Unsupervised ML algorithm. Solves clustering problems. Uses centroids. Groups similar datapoints into clusters.
+•	Applications of K-Means in real-world scenarios.
+•	How does the K-Means algorithm work?
+o	Initialize some K centroids.
+o	Using Euclidean or Manhattan distance, find all data points nearest to initialized centroids and group them together.
+o	Compute new centroid by finding average of all data points in the group.
+o	Repeat steps 2 and 3 until centroids do not change.
+•	What are centroids and clusters?
+Centroids are basically mean of all datapoints in your cluster around which most the datapoints lie. A cluster is a group of similar datapoints.
+If you take gender in general, male is a cluster, female is a cluster.
+2. Mathematical Concepts
+•	Euclidean distance.
+•	Manhattan distance.
+•	Minkowski distance.
+ 
+•	Centroid calculation  find average of points
+•	Within-Cluster Sum of Squares (WCSS):
+ 
+ 
+Elbow method: Select k such that, there is an abrupt decrease before that point and after that the wcss smoothens.
+4. K-Means Initialization Techniques
+•	Random initialization: We just select our centroids at random once k value is identified. But it poses a problem. What if the initialized centroids too close to each other?? It creates unexpected clusters that does not have any use. This is called random initialization trap.
+ 
+•	K-Means++ initialization:
+So initialize your centroids so that maximum distance between them.
+5. Scenario-Based Interview Questions
+1.	Why should we apply scaling before K-Means?
+K-means uses distance calculations in its algorithm. Hence, we need to bring all features into one scale before calculating distances.
+2.	What happens if the dataset contains extreme outliers?
+Creates misleading clusters. 
+3.	Your Elbow Method graph does not show a clear elbow. What would you do?
+I would use hit and trial around those values and train models and check which one works best.
+4.	Why can K-Means produce different results for the same dataset?
+Each time the centroids are initialized at random. Hence, we get new results ach time.
+5.	Why is K-Means not suitable for irregularly shaped clusters?
+Owing to this algorithm using distance and centroids in its algorithm, its impossible to cluster datapoints with crescent shaped, ring shaped and spiral shaped clusters.
+
+Hierarchial Clustering
+1. Fundamentals of Hierarchical Clustering
+1.	What is Hierarchical Clustering?
+Hierarchical clustering is a unsupervised ML algorithm used to solve clustering problems where each datapoint is initially considered as a cluster and later grouped based on distance.
+Unlike K-means where we need to provide number of clusters (k value) beforehand, Hierarchical clustering does not require us to provide number of clusters initially. 
+2.	Difference between Hierarchical and K-Means Clustering.
+Hieararchical Clustering	K-means clustering
+•	For small to medium datasets since computationally heavy.
+•	Need not provide number of clusters before hand. Automatically inferenced from dendograms.
+•	Applicable for wide variety of data.	•	For large datasets.
+•	Need to provide k value before hand using elbow method.
+•	Applicable for numerical data.
+
+3.	Types of Hierarchical Clustering. 
+o	Agglomerative Clustering (Bottom-Up)
+o	Divisive Clustering (Top-Down)
+ 
+4.	How does Agglomerative Clustering work?
+•	Consider each data point as a single cluster.
+•	Group those clusters into one, based on distance between them.
+•	Repeat these steps until you only have one cluster.
+We then use dendrogram to visualize how these cluster merges are made and see how we can identify optimal number of clusters.
+5.	How do we interpret a Dendrogram?
+A Dendrogram is a tree-like diagram that represents the process of merging or splitting clusters.
+•	X-axis represents individual data points or clusters.
+•	Y-axis represents the distance (dissimilarity) at which clusters are merged.
+•	We can draw a horizontal line at a particular height to determine the number of clusters.
+6.	How do we decide the optimal number of clusters using a Dendrogram?
+Find the longest vertical line that does not intersect with any horizontal line and now draw a horizontal line through that. The number of vertical lines this new horizontal line intersects gives us the 
+7.	Advantages and disadvantages of Hierarchical Clustering
+Advantages	Disadvantages
+•	Need not provide number of clusters before hand.
+•	Can be used for wide variety of data.
+•	Easy to visualize.	•	Computationally heavy. Cannot be used for large datasets.
+•	Sensitive to outliers.
+•	Sensitive to distance metrics and linkage methods.
+
+2. Working of Agglomerative Clustering
+Understand the complete step-by-step process:
+1.	Initially, consider every data point as an individual cluster.
+2.	Calculate the distance between all clusters.
+3.	Identify the two closest clusters.
+4.	Merge those two clusters into a single cluster.
+5.	Recalculate distances between the new cluster and remaining clusters.
+6.	Repeat the process until all data points become one cluster or the required number of clusters is reached.
+3. Linkage Methods – Methods used to calculate distance b/w clusters.
+Linkage	Explanation
+Single Linkage	Minimum distance between two clusters
+Complete Linkage	Maximum distance between two clusters
+Average Linkage	Average distance between all pairs of points
+Ward Linkage	Merge clusters that result in smallest within cluster variance.
+	
+  
+ 
+ 
+Ward linkage intuition:
+Suppose we have three clusters: A, B, and C.
+The algorithm evaluates:
+•	Merging A and B.
+•	Merging A and C.
+•	Merging B and C.
+It calculates how much the within-cluster sum of squares would increase for each possible merge.
+It selects the merge that produces the smallest increase in variance.
+4. Hierarchical Clustering Using Python
+Library / Function	Purpose
+AgglomerativeClustering()	Build hierarchical clusters
+scipy.cluster.hierarchy.linkage()	Perform hierarchical clustering
+dendrogram()	Visualize hierarchical clusters
+
+DBScan Clustering
+Fundamentals of DBSCAN
+1.	What is DBSCAN?
+2.	How does DBSCAN work?
+3.	Difference between DBSCAN and K-Means.
+4.	Advantages and disadvantages of DBSCAN.
+Advantages:
+•	No need to mention number of clusters before hand.
+•	Can handle non-linear separable clusters.
+•	Can identify noise and robust to outliers.
+•	Can tune hyper params epsilon and min pts by SMEs.
+Dis-advantages:
+•	DBScan is not entirely deterministic. There is a scenario where a border point can be reached from two different clusters. To what exact cluster that border point belongs to depends on the order of processing.
+•	DBScan uses Euclidean distance to compute distances b/w data points. As the number of dimensions increase, this distance metric is almost useless due to curse of dimensionality which is the case of all distance based algorithms.
+•	Cannot cluster data points if they have huge difference in densities. This makes it harder to come up with optimal epsilon value and min pts.
+5.	Real-world applications of DBSCAN.
+Terminology
+Epsilon (ε)
+Maximum radius around a data point to search for neighbors.
+MinPts
+Minimum number of points required within the epsilon neighborhood to form a dense region.
+Core Point
+A point having at least MinPts points in its ε-neighborhood.
+Border Point
+A point that has fewer than MinPts neighbors but lies within the neighborhood of a core point.
+Noise Point
+A point that does not belong to any cluster.
+DBSCAN vs K-Means
+Feature	K-Means	DBSCAN
+Approach	Centroid-based	Density-based
+Number of clusters	Must specify K	Automatically identifies clusters
+Cluster shape	Generally spherical	Arbitrary shapes
+Outlier handling	Sensitive to outliers	Identifies noise
+Parameters	Number of clusters	Epsilon and MinPts
+Different densities	Works best with similar-scale clusters	Struggles with varying densities
+ 
+Important: In DBSCAN, the label -1 represents noise or outlier points
+
+

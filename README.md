@@ -22,9 +22,9 @@ pip install -r requirements.txt
 ### Create .env
 Store your API keys here.
 
+### Additional packages installed using PIP
+```console
+pip install -U langchain-text-splitters
+pip install -U langchain-community pypdf docx2txt 
 
-
-
-
-
-
+```

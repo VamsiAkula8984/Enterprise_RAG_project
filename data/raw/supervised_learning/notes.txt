@@ -63,7 +63,8 @@ max_features	Maximum features considered for splitting
 •	Why is pruning required?
 •	Pre-Pruning (Early Stopping).
 •	Post-Pruning.
---------------------------------------------------------------------------------------------------------------------------------
+
+
 1.	What is Linear Regression?
 Linear Regression is a supervised machine learning algorithm used to solve Regression problems. In this algorithm we try to fit a best fit line between dependent variables and independent variables. We arrive at best fit line by minimizing cost function. The cost function for Linear Regression is mean squared error.
 2.	Simple Linear Regression vs Multiple Linear Regression
@@ -144,7 +145,9 @@ How to check if the model trained is working well visually?
 •	Sns.distplot(residuals, kind = “kde”)  should see normal distribution.
 •	Scatter plot between Ytrue and ypred  linear fashion
 •	Scatter plot between ytrue and residuals  no pattern.
---------------------------------------------------------------------------------------------------------------------------------
+
+
+
 1.	Why is Logistic Regression used for Classification?
 Because if we use linear regression for binary classification problems, there is a chance of output values going >1 and <0. So, we need something that can limit the values going outside the lower bound and upper bound. In such cases, we use Logistic Regression. LR uses sigmoid function to limit the values between 0 and1.
 2.	Linear Regression vs Logistic Regression
@@ -196,7 +199,7 @@ Your model performs well on training data but poorly on testing data. What could
 Overfitting. Reasons for overfitting could be so many…improper, unbalanced data, improper feature engineering to name a few.
 Your dataset contains highly correlated independent variables. How would you handle them?
 First, I will make use of correlation matrix to identify heavily correlated variables and remove them. Then I will use VIF to check for multicollinearity. If VIF  5 to 10, I would investigate. VIF > 10, multicollinearity confirmed. I would check it’s significance using p values before removing those variables.
---------------------------------------------------------------------------------------------------------------------------------
+
 
 What is Naive Bayes Algorithm?
 Naïve Bayes algorithm is a supervised ML algorithm that uses Bayes theorem to predict the target variables. Bayes theorem helps us to find conditional probability.
@@ -245,7 +248,8 @@ Events are mostly independent in text data.
 8. Is feature scaling required in Naive Bayes?
 Not needed. Because we use probabilities rather than actual values.
 9. What are the advantages and limitations of Naive Bayes?
---------------------------------------------------------------------------------------------------------------------------------
+
+
 1. Fundamentals of Random Forest
 •	What is Random Forest?
 Random forest is an ensemble learning technique based on bagging whose base learners are decision trees. It can be used for both classification and regression problems. The sample is data is bootstrap sampled(row sampling with replacement) and feature sampled.

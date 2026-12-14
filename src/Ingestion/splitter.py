@@ -14,11 +14,6 @@ def split_documents(docs):
     # Split the loaded documents
     chunks = text_splitter.split_documents(docs)
 
-    print("Original documents:", len(docs))
-    print("Generated chunks:", len(chunks))
-    print("Chunking successful!!!!")
-    print("\n")
-
     return chunks
 
     # Inspect the first few chunks

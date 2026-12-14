@@ -28,3 +28,9 @@ pip install -U langchain-text-splitters
 pip install -U langchain-community pypdf docx2txt 
 
 ```
+
+### Additional notes
+- Run your test_pipeline.py as module.
+```console
+python -m tests.test_pipeline
+```

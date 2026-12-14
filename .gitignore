@@ -3,3 +3,4 @@
 .env
 vector_db/
 AI_concepts/
+__pycache__

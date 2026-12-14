@@ -8,7 +8,7 @@ from langchain_community.document_loaders import (
 from langchain_community.document_loaders.merge import MergedDataLoader
 
 #################################################################
-################# Loading the documents  ######################
+################# Loading the documents  ########################
 #################################################################
 
 def load_documents(path):
@@ -40,7 +40,7 @@ def load_documents(path):
     merged_loader = MergedDataLoader(loaders=loaders)
     docs = merged_loader.load()
 
-    # 4. Revamping metadata
+    # 4. Enrich metadata
     for doc in docs:
         doc.metadata.pop("producer", None)
         doc.metadata.pop("creator", None)
@@ -50,10 +50,6 @@ def load_documents(path):
                 "topic": doc.metadata['source'].split("\\")[3],
                 "file_type": doc.metadata['source'].split(".")[-1]
             })
-
-    print("Documents loaded successfully!!!!")
-    print("Total documents created: ", len(docs))
-    print("\n")
 
     return docs
 

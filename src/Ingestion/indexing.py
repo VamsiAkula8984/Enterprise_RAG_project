@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 
+from src.ingestion.ids import generate_chunk_id
+
 load_dotenv()
 
 #################################################################
@@ -37,10 +39,11 @@ def generate_embeddings(chunks):
         persist_directory="./AI_concepts"
     )
 
-    vector_store.add_documents(chunks)
+    chunk_ids = [
+        generate_chunk_id(chunk)
+        for chunk in chunks
+    ]
 
-    print("Number of vectors generated:", vector_store._collection.count())
-
-    print("Documents indexed successfully!")
+    vector_store.add_documents(documents = chunks, ids = chunk_ids)
 
     return vector_store

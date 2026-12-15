@@ -7,10 +7,6 @@ from langchain_community.document_loaders import (
 
 from langchain_community.document_loaders.merge import MergedDataLoader
 
-#################################################################
-################# Loading the documents  ########################
-#################################################################
-
 def load_documents(path):
     #  Define a dictionary mapping glob patterns to their specific loader classes
     loaders_map = {

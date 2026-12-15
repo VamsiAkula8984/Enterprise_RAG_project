@@ -10,9 +10,6 @@ from src.models.embedding_model import get_embedding_model
 
 load_dotenv()
 
-#################################################################
-################# Indexing the documents ########################
-#################################################################
 def generate_embeddings(chunks):
 
     embeddings = get_embedding_model()

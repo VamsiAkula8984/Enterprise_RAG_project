@@ -18,7 +18,7 @@ llm = ChatOpenRouter(
 
 # Send a test prompt
 response = llm.invoke(
-    "Explain Retrieval-Augmented Generation (RAG) in three simple sentences."
+    "Explain RAG"
 )
 
 print("Response:\n")

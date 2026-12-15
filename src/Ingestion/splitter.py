@@ -8,7 +8,7 @@ def split_documents(docs):
     # Initialize the text splitter
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
-        chunk_overlap=100,
+        chunk_overlap=75,
     )
 
     # Split the loaded documents

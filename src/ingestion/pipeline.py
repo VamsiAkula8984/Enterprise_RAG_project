@@ -8,7 +8,6 @@ def ingest_documents():
 
     print("Starting document ingestion...")
 
-    # Step 1: Load documents
     docs = load_documents("data/raw")
     print(f"Documents loaded: {len(docs)}")
 
@@ -16,14 +15,11 @@ def ingest_documents():
         print("No documents found.")
         return None
 
-    # Step 3: Split documents
     chunks = split_documents(docs)
     print(f"Chunks generated: {len(chunks)}")
 
-    # Step 4: Index chunks
     vector_store = generate_embeddings(chunks)
 
-    # Step 5: Collection statistics
     collection_count = vector_store._collection.count()
 
     print("Ingestion completed!")

@@ -26,11 +26,18 @@ Store your API keys here.
 ```console
 pip install -U langchain-text-splitters
 pip install -U langchain-community pypdf docx2txt 
-
 ```
 
-### Additional notes
-- Run your test_pipeline.py as module.
-```console
-python -m tests.test_pipeline
-```
+## How to run the project
+### Running basic RAG
+- First create vector store.
+    ```console
+    python -m tests.test_pipeline
+    ```
+- Then run RAG
+    ```console
+    python -m tests.ragchain
+    ```
+You only need to run **create vector  store** command once. Once executed, we can reuse the vector store and run RAG chain directly.
+
+Make sure to re-index your vector store if there are any changes in knowledge base.

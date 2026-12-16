@@ -6,6 +6,8 @@ from langchain_core.runnables import (
 )
 from langchain_core.output_parsers import StrOutputParser
 
+from src.retrieval.advanced_retriever import get_advanced_retriever
+
 from src.retrieval.basic_retriever import get_retriever
 from src.chains.prompts import rag_prompt
 from src.models.chat_model import get_chat_model
@@ -39,6 +41,10 @@ def build_rag_chain():
 
     llm = get_chat_model()
     retriever = get_retriever()
+    retrieve_and_rerank = get_advanced_retriever(
+        candidate_k=10,
+        final_k=5
+    )
 
     answer_chain = (
         rag_prompt
@@ -49,7 +55,7 @@ def build_rag_chain():
     rag_chain = (
         {
             "question": RunnablePassthrough(),
-            "documents": retriever
+            "documents": retrieve_and_rerank
         }
         | RunnablePassthrough.assign(
             context=lambda x: format_docs(x["documents"])

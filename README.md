@@ -26,6 +26,7 @@ Store your API keys here.
 ```console
 pip install -U langchain-text-splitters
 pip install -U langchain-community pypdf docx2txt 
+pip install -U langchain-community rank_bm25 langchain-classic
 ```
 
 ## How to run the project
@@ -38,6 +39,6 @@ pip install -U langchain-community pypdf docx2txt
     ```console
     python -m tests.ragchain
     ```
-You only need to run **create vector  store** command once. Once executed, we can reuse the vector store and run RAG chain directly.
+You only need to run **create vector store** command once. Once executed, we can reuse the vector store and run RAG chain directly.
 
 Make sure to re-index your vector store if there are any changes in knowledge base.

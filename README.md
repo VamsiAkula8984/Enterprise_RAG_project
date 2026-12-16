@@ -32,7 +32,7 @@ pip install -U langchain-community pypdf docx2txt
 ### Running basic RAG
 - First create vector store.
     ```console
-    python -m tests.test_pipeline
+    python -m tests.test_document_ingestion_pipeline
     ```
 - Then run RAG
     ```console

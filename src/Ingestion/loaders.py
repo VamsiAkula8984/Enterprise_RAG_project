@@ -43,7 +43,7 @@ def load_documents(path):
         doc.metadata.pop("creationdate", None)
         doc.metadata.pop("page_label", None)
         doc.metadata.update({
-                "topic": doc.metadata['source'].split("\\")[3],
+                "topic": doc.metadata['source'].split("\\")[2],
                 "file_type": doc.metadata['source'].split(".")[-1]
             })
 

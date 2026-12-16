@@ -3,7 +3,7 @@ from src.chains.rag_chain import build_rag_chain
 rag_chain = build_rag_chain()
 
 response = rag_chain.invoke(
-    "Explain retrieval strategies"
+    "Explain lists in python"
 )
 
 print("\nANSWER:")

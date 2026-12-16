@@ -1,7 +1,7 @@
 from langchain_chroma import Chroma
 from src.ingestion.indexing import load_vector_store
 
-def get_retriever(metadata_filter=None):
+def get_retriever(k = 3, metadata_filter=None):
 
     vector_store = load_vector_store()
     # print(vector_store._collection.count())
@@ -10,7 +10,7 @@ def get_retriever(metadata_filter=None):
         raise ValueError("Existing Vector Store fetch Unsuccessful!!!")
 
     search_config = {
-        "k": 3
+        "k": k
     }
 
     if metadata_filter:

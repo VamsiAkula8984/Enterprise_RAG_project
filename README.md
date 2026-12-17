@@ -28,6 +28,7 @@ pip install -U langchain-text-splitters
 pip install -U langchain-community pypdf docx2txt 
 pip install -U langchain-community rank_bm25 langchain-classic
 pip install -U sentence-transformers
+pip install ragas
 ```
 
 ## How to run the project

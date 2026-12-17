@@ -40,7 +40,7 @@ def format_docs(documents):
 def build_rag_chain():
 
     llm = get_chat_model()
-    retriever = get_retriever()
+    #retriever = get_retriever()
     retrieve_and_rerank = get_advanced_retriever(
         candidate_k=10,
         final_k=5

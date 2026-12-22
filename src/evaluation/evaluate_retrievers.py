@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from src.config import PROJECT_ROOT
+#from src.config import PROJECT_ROOT
 from src.ingestion.ids import generate_chunk_id
 from src.retrieval.basic_retriever import get_vector_store
 from src.retrieval.advanced_retriever import get_advanced_retriever

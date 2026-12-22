@@ -1,0 +1,92 @@
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+from src.models.chat_model import get_chat_model
+
+llm = get_chat_model()
+
+rewrite_prompt = ChatPromptTemplate.from_template("""
+You are a query rewriting assistant for an enterprise knowledge base.
+
+Rewrite the user's question to improve document retrieval.
+
+Instructions:
+1. Preserve the original meaning and intent.
+2. Preserve important entities and constraints.
+3. Use relevant alternative terminology and synonyms.
+4. Do not answer the question.
+5. Return only the rewritten question.
+
+Current question:
+{question}
+""")
+
+rewrite_chain = rewrite_prompt | llm | StrOutputParser()
+
+
+def rewrite_query_node(state: RAGState):
+    rewritten_question = rewrite_chain.invoke({
+        "question": state["question"]
+    })
+
+    print(f"Original retrieval query: {state['question']}")
+    print(f"Rewritten retrieval query: {rewritten_question}")
+
+    return {
+        "question": rewritten_question,
+        "retry_count": state.get("retry_count", 0) + 1
+    }
+
+-----------------------------------------------------------------------
+
+MAX_RETRIES = 2
+
+def route_after_grading(state: RAGState):
+
+    if state.get("relevant_documents"):
+        return "generate"
+
+    if state.get("retry_count", 0) < MAX_RETRIES:
+        return "rewrite"
+
+    return "fallback"
+
+
+-------------------------------------------------------------------------
+
+from langgraph.graph import StateGraph, START, END
+
+builder = StateGraph(RAGState)
+
+# Register nodes
+builder.add_node("retrieve", retrieve_node)
+builder.add_node("grade", grade_documents_node)
+builder.add_node("rewrite", rewrite_query_node)
+builder.add_node("generate", generate_node)
+builder.add_node("fallback", fallback_node)
+
+# Initial retrieval
+builder.add_edge(START, "retrieve")
+
+# Grade retrieved documents
+builder.add_edge("retrieve", "grade")
+
+# Conditional routing after grading
+builder.add_conditional_edges(
+    "grade",
+    route_after_grading,
+    {
+        "generate": "generate",
+        "rewrite": "rewrite",
+        "fallback": "fallback"
+    }
+)
+
+# Rewrite and retrieve again
+builder.add_edge("rewrite", "retrieve")
+
+# End branches
+builder.add_edge("generate", END)
+builder.add_edge("fallback", END)
+
+graph = builder.compile()

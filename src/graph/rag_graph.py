@@ -102,8 +102,8 @@ def build_rag_graph():
     builder = StateGraph(RAGState)
 
     builder.add_node("retrieve", retrieval_node)
-    #builder.add_node("grade_documents", grade_documents_node)
     builder.add_node("generate", generation_node)
+    #builder.add_node("grade_documents", grade_documents_node)
     #builder.add_node("no_relevant_documents", no_relevant_documents_node)
 
     builder.add_edge(START, "retrieve")

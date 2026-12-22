@@ -1,7 +1,7 @@
 from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
 
-# ----------------  Creating state  -------------------------
+# ----------------  Defining state  -------------------------
 
 class GraphState(TypedDict):
     name: str

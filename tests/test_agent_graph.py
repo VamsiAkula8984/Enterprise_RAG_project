@@ -3,7 +3,7 @@ from langchain_core.messages import HumanMessage
 from src.agents.agent_graph import graph
 
 
-question = "What are lists in python"
+question = "Who is Magnus Carlsen and what is he famous for?"
 
 result = graph.invoke(
     {

@@ -29,7 +29,7 @@ def get_multi_query_with_hybrid_retriever(k = 6, rrf_wts = (0.5, 0.5)):
 
     # Hybrid retriever: BM25 + Vector + RRF
     hybrid_retriever = get_hybrid_retriever(
-        n_k = k,
+        candidate_k = k,
         weights = rrf_wts
     )
 

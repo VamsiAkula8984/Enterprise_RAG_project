@@ -9,7 +9,7 @@ vector_retriever = get_retriever()
 vector_results = vector_retriever.invoke(question)
 
 # Hybrid retrieval
-hybrid_retriever = get_hybrid_retriever(n_k=10,weights=(0.5, 0.5))
+hybrid_retriever = get_hybrid_retriever(candidate_k=10,weights=(0.5, 0.5))
 
 hybrid_results = hybrid_retriever.invoke(question)
 

@@ -27,23 +27,23 @@ def get_indexed_documents(vector_store): #for BM25
 
 
 
-def get_hybrid_retriever(n_k=6, weights=(0.5, 0.5)):
+def get_hybrid_retriever(candidate_k=6, weights=(0.5, 0.5)):
 
     # Get existing ChromaDB vector store
     vector_store = load_vector_store()
 
-    # Dense retrieval
-    vector_retriever = get_retriever(k = n_k)
+    # Vector search retrieval
+    vector_retriever = get_retriever(k = candidate_k)
 
     # Load documents for BM25
     documents = get_indexed_documents(
         vector_store
     )
 
-    # Sparse retrieval
+    # keyword based retrieval
     bm25_retriever = BM25Retriever.from_documents(
         documents,
-        k=n_k
+        k=candidate_k
     )
 
     # Combine both retrievers using RRF
